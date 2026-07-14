@@ -1,6 +1,6 @@
+import json
+
 from core.llm import invoke
-
-
 from prompts.report_prompt import REPORT_PROMPT
 
 
@@ -19,10 +19,10 @@ User Query:
 {user_input}
 
 Financial Data:
-{financial_data}
+{json.dumps(financial_data, indent=4)}
 
 Calculated Data:
-{calculated_data}
+{json.dumps(calculated_data, indent=4)}
 
 Savings Analysis:
 {savings_analysis}
@@ -31,9 +31,9 @@ Investment Analysis:
 {investment_analysis}
 """
 
-    response = invoke(prompt)
+    response = invoke(prompt.strip())
 
-    print("\nRAW RESPONSE:")
-    print(response)
+    # print("\nRAW RESPONSE:")
+    # print(response)
 
     return response

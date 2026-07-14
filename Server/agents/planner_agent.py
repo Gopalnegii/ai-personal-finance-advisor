@@ -16,7 +16,7 @@ Financial Data:
 {json.dumps(financial_data, indent=4)}
 """
 
-    response = invoke(prompt)
+    response = invoke(prompt.strip())
 
     print("\nRAW RESPONSE:")
     print(response)
